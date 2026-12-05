@@ -1,0 +1,41 @@
+const fallbackFamily = 'ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif';
+let context;
+let family;
+const cache = new Map();
+function mathFamily() {
+  family ??= getComputedStyle(document.documentElement).getPropertyValue('--canon-math-font').trim() || fallbackFamily;
+  return family;
+}
+function measure(text, italic, size) {
+  const key = `${text}|${italic}|${size}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  // ponytail: unbounded cache cleared wholesale; typing makes a few hundred entries at most
+  if (cache.size > 2000) cache.clear();
+  context ??= typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+  let result = {
+    width: text.length * size * 0.5,
+    ascent: size * 0.7,
+    descent: 0
+  };
+  if (context) {
+    context.font = `${italic ? 'italic ' : ''}${size}px ${mathFamily()}`;
+    const m = context.measureText(text);
+    result = {
+      width: m.width,
+      ascent: m.actualBoundingBoxAscent,
+      descent: m.actualBoundingBoxDescent
+    };
+  }
+  cache.set(key, result);
+  return result;
+}
+
+/** Glyph metrics from a canvas in the maths serif (`--canon-math-font`). */
+const canvasMetrics = {
+  measure,
+  xHeight: (size, italic) => measure('x', italic, size).ascent
+};
+
+export { canvasMetrics, mathFamily };
+//# sourceMappingURL=measure.js.map

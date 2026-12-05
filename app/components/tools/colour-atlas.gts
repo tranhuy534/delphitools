@@ -1,0 +1,339 @@
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
+import { hash } from '@ember/helper';
+import { on } from '@ember/modifier';
+import { service } from '@ember/service';
+import { registerDestructor } from '@ember/destroyable';
+import type Owner from '@ember/owner';
+import { modifier } from 'ember-modifier';
+import CanonCanvas from 'hackvncanon/components/canon-canvas';
+import CanonColourCard from 'hackvncanon/components/canon-colour-card';
+import CanonColourControls, {
+	CanonColourSolidState,
+} from 'hackvncanon/components/canon-colour-controls';
+import CanonColourNotationInput from 'hackvncanon/components/canon-colour-notation-input';
+import CanonColourSolid from 'hackvncanon/components/canon-colour-solid';
+import CanonColourStrip from 'hackvncanon/components/canon-colour-strip';
+import CanonHeading from 'hackvncanon/components/canon-heading';
+import CanonPaletteCard from 'hackvncanon/components/canon-palette-card';
+import CanonRows from 'hackvncanon/components/canon-rows';
+import CanonSegmented from 'hackvncanon/components/canon-segmented';
+import CanonSplit from 'hackvncanon/components/canon-split';
+import CanonTiles from 'hackvncanon/components/canon-tiles';
+import CanonValueLine from 'hackvncanon/components/canon-value-line';
+import { hex, parseHex, type Rgb } from 'hackvncanon/lib/colour';
+import OpenIn from 'hack-vn/components/tools/media/open-in';
+import { getColourName } from 'hack-vn/lib/colour-names';
+import { carryColour, colourToQuery } from 'hack-vn/lib/colour-query';
+import type ColourNotationService from 'hack-vn/services/colour-notation';
+import {
+	contrastRows,
+	gamutTiles,
+	harmonies,
+	harmony,
+	kitFormat,
+	launchFlags,
+	notationLines,
+	readColour,
+	scale,
+	visionCards,
+} from 'hack-vn/components/tools/colour-atlas/atlas';
+import ContrastRow from 'hack-vn/components/tools/colour-atlas/contrast-row';
+import './colour-atlas/colour-atlas.css';
+
+const startColour = parseHex('3B82F6')!;
+const harmonyTitles = harmonies.map((h) => h.title);
+const urlPauseMs = 300;
+
+const openIn = [
+	{ id: 'contrast-checker', name: 'Kiểm tra tương phản', icon: 'contrast' },
+	{ id: 'harmony-genny', name: 'Tạo bảng màu hài hòa', icon: 'rainbow' },
+	{ id: 'tailwind-shades', name: 'Sắc độ Tailwind', icon: 'wind' },
+	{ id: 'palette-genny', name: 'Tạo bảng màu', icon: 'palette' },
+	{ id: 'gradient-genny', name: 'Tạo dải chuyển sắc', icon: 'blend' },
+	{ id: 'colorblind-sim', name: 'Mô phỏng rối loạn sắc giác', icon: 'eye' },
+];
+
+const closestName = (colour: Rgb) => getColourName(hex(colour));
+
+const editable = (target: EventTarget | null) =>
+	target instanceof HTMLElement &&
+	(target.isContentEditable || target.matches('input, textarea, select'));
+
+export default class ColourAtlas extends Component {
+	@service declare colourNotation: ColourNotationService;
+
+	state: CanonColourSolidState;
+	@tracked harmonyIndex = 0;
+	#urlArmed = false;
+
+	constructor(owner: Owner, args: object) {
+		super(owner, args);
+		const flags = launchFlags(window.location.search);
+		this.state = new CanonColourSolidState({
+			space: flags.space ?? 'rgb',
+			colour: flags.colour ?? startColour,
+			activeRow: flags.row ?? 2,
+		});
+		this.state.viewPlane = flags.ortho;
+		if (flags.harmony !== undefined)
+			this.harmonyIndex = flags.harmony;
+		if (!flags.orthoLater) return;
+		const timers = [
+			window.setTimeout(
+				() => (this.state.viewPlane = true),
+				2000,
+			),
+			window.setTimeout(
+				() => (this.state.viewPlane = false),
+				5000,
+			),
+		];
+		registerDestructor(this, () =>
+			timers.forEach((timer) => window.clearTimeout(timer)),
+		);
+	}
+
+	get colour(): Rgb {
+		return this.state.colour;
+	}
+
+	get hex() {
+		return hex(this.colour);
+	}
+
+	get format() {
+		return kitFormat(this.colourNotation.notation);
+	}
+
+	get text() {
+		return this.colourNotation.format(this.hex);
+	}
+
+	get notations() {
+		return notationLines(this.colour);
+	}
+
+	get gamut() {
+		return gamutTiles(this.colour);
+	}
+
+	get contrast() {
+		return contrastRows(this.colour);
+	}
+
+	get harmony() {
+		return harmony(
+			this.colour,
+			harmonies[this.harmonyIndex]!.offsets,
+		);
+	}
+
+	get marks() {
+		const { offsets } = harmonies[this.harmonyIndex]!;
+		return this.harmony.filter((_, i) => offsets[i] !== 0);
+	}
+
+	get tints() {
+		return scale(this.colour, 1);
+	}
+
+	get shades() {
+		return scale(this.colour, 0);
+	}
+
+	get vision() {
+		return visionCards(this.colour);
+	}
+
+	get queryColour() {
+		return colourToQuery(this.hex);
+	}
+
+	pickHarmony = (index: number) => (this.harmonyIndex = index);
+
+	parse = (text: string) => {
+		const colour = readColour(text);
+		if (colour) this.state.use(colour);
+		return colour !== undefined;
+	};
+
+	selectAll = (event: FocusEvent) => {
+		const field = event.target;
+		if (field instanceof HTMLInputElement)
+			requestAnimationFrame(() => field.select());
+	};
+
+	typeLive = (event: Event) => {
+		const colour = readColour(
+			(event.target as HTMLInputElement).value,
+		);
+		if (colour) this.state.use(colour);
+	};
+
+	pasteAnywhere = modifier(() => {
+		const paste = (event: ClipboardEvent) => {
+			if (editable(event.target)) return;
+			const colour = readColour(
+				event.clipboardData?.getData('text') ?? '',
+			);
+			if (!colour) return;
+			event.preventDefault();
+			this.state.use(colour);
+		};
+		document.addEventListener('paste', paste);
+		return () => document.removeEventListener('paste', paste);
+	});
+
+	syncUrl = modifier((_element: Element, [code]: [string]) => {
+		if (!this.#urlArmed) {
+			this.#urlArmed = true;
+			return;
+		}
+		const timer = window.setTimeout(() => {
+			const url = new URL(window.location.href);
+			url.searchParams.set('color', colourToQuery(code));
+			window.history.replaceState(
+				window.history.state,
+				'',
+				url,
+			);
+		}, urlPauseMs);
+		return () => window.clearTimeout(timer);
+	});
+
+	<template>
+		<CanonSplit
+			class="colour-atlas"
+			@halves={{true}}
+			@collapsesTo={{240}}
+			{{this.pasteAnywhere}}
+			{{this.syncUrl this.hex}}
+			{{carryColour this.hex}}
+		>
+			<:sidebar>
+				<CanonCanvas
+					@aspect={{1}}
+					@maxHeight={{640}}
+					@background="var(--canon-muted)"
+				>
+					<div class="colour-atlas-picture">
+						<CanonColourSolid
+							class="colour-atlas-solid"
+							@space={{this.state.space}}
+							@point={{this.state.point}}
+							@animated={{this.state.animated}}
+							@sliceAxis={{this.state.sliceAxis}}
+							@isOrtho={{this.state.isOrtho}}
+							@showsWhole={{this.state.showsWhole}}
+							@marks={{this.marks}}
+							@onChange={{this.state.pick}}
+							@closestName={{closestName}}
+						/>
+						<CanonColourStrip
+							@colour={{this.colour}}
+							@nameOf={{getColourName}}
+							@format={{this.format}}
+						/>
+					</div>
+				</CanonCanvas>
+			</:sidebar>
+			<:main>
+				<CanonRows @framed={{true}}>
+					<CanonColourNotationInput
+						class="colour-atlas-input"
+						@colour={{this.colour}}
+						@text={{this.text}}
+						@onColour={{this.state.use}}
+						@parse={{this.parse}}
+						@label="Mọi định dạng màu"
+						{{on "input" this.typeLive}}
+						{{on "focusin" this.selectAll}}
+					/>
+				</CanonRows>
+				<CanonRows @framed={{true}}>
+					<CanonColourControls
+						@state={{this.state}}
+						@hidesNotation={{true}}
+					/>
+				</CanonRows>
+				<CanonColourCard
+					@colour={{this.colour}}
+					@nameOf={{getColourName}}
+					@primaryFormat={{this.format}}
+				/>
+				<CanonRows @framed={{true}}>
+					<CanonHeading @text="Định dạng màu" />
+					{{#each this.notations as |line|}}
+						<CanonValueLine
+							@label={{line.label}}
+							@value={{line.value}}
+							@labelWidth={{92}}
+						/>
+					{{/each}}
+				</CanonRows>
+				<CanonRows @framed={{true}}>
+					<CanonHeading @text="Gam màu" />
+					<CanonTiles @items={{this.gamut}} />
+				</CanonRows>
+				<CanonRows @framed={{true}}>
+					<CanonHeading @text="Tương phản" />
+					{{#each this.contrast as |row|}}
+						<ContrastRow
+							@colour={{this.colour}}
+							@row={{row}}
+						/>
+					{{/each}}
+				</CanonRows>
+				<CanonPaletteCard
+					@title="Phối màu"
+					@colours={{this.harmony}}
+					@height={{96}}
+					@nameOf={{getColourName}}
+					@primaryFormat={{this.format}}
+				>
+					<:picker>
+						<CanonSegmented
+							@items={{harmonyTitles}}
+							@selected={{this.harmonyIndex}}
+							@columns={{2}}
+							@onChange={{this.pickHarmony}}
+						/>
+					</:picker>
+				</CanonPaletteCard>
+				<CanonPaletteCard
+					@title="Sắc độ sáng"
+					@colours={{this.tints}}
+					@height={{96}}
+					@nameOf={{getColourName}}
+					@primaryFormat={{this.format}}
+				/>
+				<CanonPaletteCard
+					@title="Sắc độ tối"
+					@colours={{this.shades}}
+					@height={{96}}
+					@nameOf={{getColourName}}
+					@primaryFormat={{this.format}}
+				/>
+				<CanonRows @framed={{true}}>
+					<CanonHeading
+						@text="Rối loạn sắc giác"
+					/>
+					{{#each this.vision as |card|}}
+						<CanonColourCard
+							@colour={{card.colour}}
+							@name={{card.name}}
+							@layout="row"
+							@primaryFormat={{this.format}}
+						/>
+					{{/each}}
+				</CanonRows>
+				<OpenIn
+					@tools={{openIn}}
+					@query={{hash color=this.queryColour}}
+				/>
+			</:main>
+		</CanonSplit>
+	</template>
+}
+

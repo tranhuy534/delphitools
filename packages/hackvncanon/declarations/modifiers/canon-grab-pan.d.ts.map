@@ -1,0 +1,1 @@
+{"version":3,"file":"canon-grab-pan.d.ts","sourceRoot":"","sources":["../../src/modifiers/canon-grab-pan.ts"],"names":[],"mappings":"AAEA,OAAO,KAAK,EAAE,WAAW,EAAE,MAAM,yBAAyB,CAAC;AAE3D,MAAM,WAAW,eAAgB,SAAQ,WAAW;IACnD,wEAAwE;IACxE,KAAK,EAAE,CAAC,KAAK,EAAE;QAAE,CAAC,EAAE,MAAM,CAAC;QAAC,CAAC,EAAE,MAAM,CAAA;KAAE,KAAK,OAAO,CAAC;CACpD;AAED;;;;GAIG;;;;;;;;AACH,wBAwDE"}

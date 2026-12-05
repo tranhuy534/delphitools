@@ -1,0 +1,129 @@
+.dt-about {
+	--canon-dialog-width: 512px;
+}
+
+.dt-about .dt-about-body {
+	flex: none;
+	padding: var(--canon-panel-padding);
+	background: var(--canon-card);
+	line-height: 1.45;
+}
+
+.dt-domain-sale {
+	--canon-dialog-width: 480px;
+}
+
+.dt-domain-sale-body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--canon-panel-padding);
+	padding: var(--canon-panel-padding);
+	background: var(--canon-card);
+	line-height: 1.45;
+}
+
+.dt-domain-sale-description {
+	margin: 0;
+	font-size: var(--canon-text-body);
+	color: var(--canon-foreground);
+	line-height: 1.6;
+}
+
+.dt-domain-sale-contact {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.dt-domain-sale-contact-item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.dt-domain-sale-contact-label {
+	font-size: var(--canon-text-footnote);
+	font-weight: var(--canon-weight-semibold);
+	color: var(--canon-muted-foreground);
+	text-transform: uppercase;
+	letter-spacing: 0.025em;
+}
+
+.dt-domain-sale-contact-value {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: var(--canon-text-body);
+	color: var(--canon-foreground);
+}
+
+.dt-domain-sale-copy-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border: var(--canon-hairline) solid var(--canon-border);
+	border-radius: var(--canon-radius, 4px);
+	background: var(--canon-background);
+	color: var(--canon-muted-foreground);
+	cursor: pointer;
+	transition: all 160ms ease-out;
+}
+
+.dt-domain-sale-copy-btn:hover {
+	background: var(--canon-muted);
+	color: var(--canon-foreground);
+	border-color: var(--canon-primary);
+}
+
+.dt-domain-sale-copy-btn:focus-visible {
+	outline: 2px solid var(--canon-primary);
+	outline-offset: 2px;
+}
+
+.dt-domain-sale-copy-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+.dt-domain-sale-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 4px;
+}
+
+.dt-domain-sale-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 16px;
+	font-size: var(--canon-text-body);
+	font-weight: var(--canon-weight-semibold);
+	text-decoration: none;
+	border-radius: var(--canon-radius, 4px);
+	transition: all 160ms ease-out;
+}
+
+.dt-domain-sale-btn-primary {
+	background: var(--canon-primary);
+	color: var(--canon-primary-foreground);
+	border: none;
+}
+
+.dt-domain-sale-btn-primary:hover {
+	filter: brightness(1.05);
+}
+
+.dt-domain-sale-btn-primary:focus-visible {
+	outline: 2px solid var(--canon-primary);
+	outline-offset: 2px;
+}
+
+.dt-domain-sale-btn-primary svg {
+	width: 18px;
+	height: 18px;
+}

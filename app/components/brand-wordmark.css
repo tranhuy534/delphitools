@@ -1,0 +1,21 @@
+.dt-brand-wordmark {
+	display: inline-flex;
+	width: 100%;
+	height: auto;
+	align-items: center;
+	justify-content: center;
+	color: var(--canon-foreground);
+	line-height: 1;
+	container-type: inline-size;
+}
+
+.dt-brand-wordmark svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.dt-brand-wordmark text {
+	font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}

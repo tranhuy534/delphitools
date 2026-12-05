@@ -1,0 +1,16 @@
+{
+  "name": "Công cụ trực tuyến miến phí",
+  "short_name": "Công cụ trực tuyến miến phí",
+  "description": "Hơn 80 công cụ xử lý ảnh, video, PDF, âm thanh và lập trình miễn phí, bảo mật 100% không tải tệp lên máy chủ.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ebe4d2",
+  "theme_color": "#091509",
+  "icons": [
+    {
+      "src": "/favicon.svg?v=3",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

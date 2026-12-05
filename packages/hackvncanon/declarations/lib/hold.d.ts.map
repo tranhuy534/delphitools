@@ -1,0 +1,1 @@
+{"version":3,"file":"hold.d.ts","sourceRoot":"","sources":["../../src/lib/hold.ts"],"names":[],"mappings":"AAEA;;;;GAIG;AACH,qBAAa,IAAI,CAAC,CAAC;;IACT,OAAO,CAAC,EAAE;QAAE,KAAK,EAAE,CAAC,CAAA;KAAE,CAAC;IAIhC,sEAAsE;IACtE,IAAI,CAAC,GAAG,KAAK,EAAE,OAAO,EAAE,GAAG,CAAC,GAAG,SAAS;IAgBxC,GAAG,CAAC,KAAK,EAAE,CAAC;CAGZ"}

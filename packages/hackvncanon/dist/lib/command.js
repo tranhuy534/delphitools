@@ -1,0 +1,76 @@
+/** What the matcher reads of a command palette item. */
+
+/** Score of an answer row: above any match. */
+const answerScore = 100;
+/** A keyword match counts this much less than the same title match. */
+const keywordPenalty = 5;
+
+/**
+ * The Omnibox matcher (hackvntools-mac Providers.swift `matchScore`): 90
+ * when the text starts with the query, 80 when a word does, 60 when it
+ * contains it, 40 when the query's characters appear in order, else
+ * undefined. Case-insensitive.
+ */
+function matchScore(query, text) {
+  const q = query.toLowerCase();
+  const t = text.toLowerCase();
+  if (t.startsWith(q)) return 90;
+  if (t.split(' ').some(word => word.startsWith(q))) return 80;
+  if (t.includes(q)) return 60;
+  let from = 0;
+  for (const character of q) {
+    const found = t.indexOf(character, from);
+    if (found < 0) return undefined;
+    from = found + character.length;
+  }
+  return 40;
+}
+
+/** The best of the title's score and each keyword's, less `keywordPenalty`. */
+function itemScore(query, item) {
+  if (item.answer) return answerScore;
+  const scores = [matchScore(query, item.title), ...(item.keywords ?? []).map(keyword => {
+    const score = matchScore(query, keyword);
+    return score === undefined ? undefined : score - keywordPenalty;
+  })].filter(score => score !== undefined);
+  return scores.length ? Math.max(...scores) : undefined;
+}
+
+/**
+ * Items that do not match the query drop; an empty query matches all at 0.
+ * Items sort by score, ties in the given order, and group under their first
+ * item, so groups sort by their best score. Answers come first.
+ */
+function rank(items, query) {
+  const q = query.trim();
+  const groups = new Map();
+  const scored = items.map((item, index) => ({
+    item,
+    index,
+    score: q ? itemScore(q, item) : item.answer ? answerScore : 0
+  })).filter(entry => entry.score !== undefined);
+  scored.sort((a, b) => b.score - a.score || a.index - b.index);
+  for (const {
+    item
+  } of scored) {
+    const group = groups.get(item.group);
+    if (group) group.push(item);else groups.set(item.group, [item]);
+  }
+  return [...groups].map(([name, items]) => ({
+    name,
+    items
+  }));
+}
+
+/**
+ * The next index `delta` steps from `current` among `count` rows, wrapping
+ * at both ends; -1 (nothing active) steps to the first or the last row.
+ */
+function step(current, delta, count) {
+  if (count === 0) return -1;
+  if (current < 0) return delta > 0 ? 0 : count - 1;
+  return ((current + delta) % count + count) % count;
+}
+
+export { answerScore, itemScore, keywordPenalty, matchScore, rank, step };
+//# sourceMappingURL=command.js.map

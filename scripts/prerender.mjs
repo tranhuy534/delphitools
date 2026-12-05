@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
@@ -8,7 +8,7 @@ import { renderPng, toolCard, siteCard } from './og.mjs';
 const CHROME =
 	process.env.CHROME_PATH ??
 	'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const ORIGIN = 'https://hack.vn';
+const ORIGIN = 'https://hack.vn/';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = process.argv[2] ?? join(root, 'dist');
 
@@ -22,27 +22,49 @@ const toolRoutes = allTools.filter(
 const esc = (s) =>
 	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-function headFor({ title, description, url, image, imageAlt }) {
-	return [
+function softwareApplicationSchema(tool) {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'SoftwareApplication',
+		'name': tool.name,
+		'applicationCategory': 'UtilitiesApplication',
+		'operatingSystem': 'Web Browser',
+		'offers': {
+			'@type': 'Offer',
+			'price': '0',
+			'priceCurrency': 'VND'
+		},
+		'description': tool.description,
+		'url': `${ORIGIN}tools/${tool.id}`,
+		'featureList': [tool.description]
+	};
+}
+
+function headFor({ title, description, url, image, imageAlt, schema }) {
+	const baseHead = [
 		`<title>${esc(title)}</title>`,
 		`<meta name="description" content="${esc(description)}">`,
 		`<meta property="og:type" content="website">`,
 		`<meta property="og:site_name" content="HACK.vn">`,
 		`<meta property="og:title" content="${esc(title)}">`,
 		`<meta property="og:description" content="${esc(description)}">`,
-		`<meta property="og:url" content="${ORIGIN}${url === '/' ? '' : url}">`,
-		`<meta property="og:image" content="${ORIGIN}${image}">`,
+		`<meta property="og:url" content="${ORIGIN}${url.startsWith('/') ? url.slice(1) : url}">`,
+		`<meta property="og:image" content="${ORIGIN}${image.startsWith('/') ? image.slice(1) : image}">`,
 		`<meta property="og:image:width" content="1200">`,
 		`<meta property="og:image:height" content="630">`,
 		`<meta property="og:image:alt" content="${esc(imageAlt)}">`,
 		`<meta name="twitter:card" content="summary_large_image">`,
 		`<meta name="twitter:title" content="${esc(title)}">`,
 		`<meta name="twitter:description" content="${esc(description)}">`,
-		`<meta name="twitter:image" content="${ORIGIN}${image}">`,
+		`<meta name="twitter:image" content="${ORIGIN}${image.startsWith('/') ? image.slice(1) : image}">`,
 		`<meta name="twitter:image:alt" content="${esc(imageAlt)}">`,
 		`<meta name="twitter:image:width" content="1200">`,
 		`<meta name="twitter:image:height" content="630">`,
-	].join('\n    ');
+	];
+	if (schema) {
+		baseHead.push(`<script type="application/ld+json">${JSON.stringify(schema, null, 2)}</script>`);
+	}
+	return baseHead.join('\n    ');
 }
 
 function withHead(shell, head) {
@@ -93,6 +115,21 @@ const routes = [
 		image: '/og.png',
 		imageAlt: 'HACK.vn — 80+ công cụ trực tuyến miễn phí trên trình duyệt',
 		card: siteCard(),
+		schema: {
+			'@context': 'https://schema.org',
+			'@type': 'WebSite',
+			'name': 'HACK.vn',
+			'url': ORIGIN,
+			'description': 'Hơn 80 công cụ xử lý ảnh, video, PDF, âm thanh và lập trình miễn phí, bảo mật 100% không tải tệp lên máy chủ.',
+			'potentialAction': {
+				'@type': 'SearchAction',
+				'target': {
+					'@type': 'EntryPoint',
+					'urlTemplate': 'https://hack.vn/tools/{search_term_string}'
+				},
+				'query-input': 'required name=search_term_string'
+			}
+		}
 	},
 	...toolRoutes.map((t) => ({
 		url: `/tools/${t.id}`,
@@ -101,6 +138,7 @@ const routes = [
 		image: `/tools/${t.id}/og.png`,
 		imageAlt: 'A share card for a free tool on HACK.vn',
 		card: toolCard(t.name),
+		schema: softwareApplicationSchema(t),
 	})),
 	{
 		url: '/editor',
@@ -111,6 +149,7 @@ const routes = [
 		image: '/editor/og.png',
 		imageAlt: 'A share card for Substrata, the HACK.vn image editor',
 		card: toolCard('Substrata'),
+		schema: softwareApplicationSchema(allTools.find((t) => t.id === 'substrata')),
 	},
 	{
 		url: '/errata',
@@ -121,6 +160,7 @@ const routes = [
 		image: '/errata/og.png',
 		imageAlt: 'A share card for Errata, the HACK.vn document editor',
 		card: toolCard('Errata'),
+		schema: softwareApplicationSchema(allTools.find((t) => t.id === 'errata')),
 	},
 ];
 
@@ -175,6 +215,11 @@ for (const route of routes) {
 	);
 	console.log('  404.html written');
 }
+
+// Copy llms.txt and robots.txt to dist
+copyFileSync(join(root, 'public', 'llms.txt'), join(dist, 'llms.txt'));
+copyFileSync(join(root, 'public', 'robots.txt'), join(dist, 'robots.txt'));
+console.log('  llms.txt and robots.txt copied to dist');
 
 await browser?.close();
 server.close();

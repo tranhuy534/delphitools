@@ -1,0 +1,175 @@
+# HACK.vn — Bộ 80+ công cụ trực tuyến miễn phí
+
+**HACK.vn** là bộ công cụ xử lý ảnh, video, PDF, âm thanh và lập trình miễn phí, chạy 100% trên trình duyệt — không tải tệp lên máy chủ, bảo mật 100%.
+
+> **Tổng quan:** 80+ công cụ, miễn phí hoàn toàn, không cần đăng nhập, xử lý client-side.
+
+---
+
+## Danh sách toàn bộ công cụ
+
+### 🌐 Mạng xã hội (Social Media)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Trình tạo nền (Matte) | Đặt ảnh không vuông lên nền vuông | https://hack.vn/tools/matte-genny |
+| Trình tạo cuộn liền mạch | Chia ảnh cho cuộn album Instagram | https://hack.vn/tools/scroll-genny |
+| Cắt ảnh mạng xã hội | Cắt ảnh cho Instagram, Bluesky và Threads | https://hack.vn/tools/social-cropper |
+| Tạo dấu chìm | Thêm dấu chìm vào ảnh | https://hack.vn/tools/watermarker |
+
+### 🎨 Màu sắc (Colour)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Atlas màu | Tất cả thông tin về một màu trên một trang | https://hack.vn/tools/colour-atlas |
+| Mô phỏng mù màu | Mô phỏng cách người mù màu nhìn thấy | https://hack.vn/tools/colorblind-sim |
+| Chuyển đổi màu | Chuyển đổi giữa các định dạng màu | https://hack.vn/tools/colour-converter |
+| Kiểm tra độ tương phản | Kiểm tra độ tương phản theo WCAG | https://hack.vn/tools/contrast-checker |
+| Trình tạo gradient | Tạo gradient tuyến tính, góc và tự do | https://hack.vn/tools/gradient-genny |
+| Trình tạo sắc độ | Tạo các bảng phối màu hòa hợp | https://hack.vn/tools/harmony-genny |
+| Bộ sưu tập bảng màu | Khám phá các bảng màu được tuyển chọn | https://hack.vn/tools/palette-collection |
+| Trích xuất bảng màu | Trích xuất bảng màu từ ảnh | https://hack.vn/tools/palette-extractor |
+| Trình tạo bảng màu | Tạo bảng màu đẹp | https://hack.vn/tools/palette-genny |
+| Chọn màu từ điểm ảnh | Lấy màu từ ảnh bằng kính lúp | https://hack.vn/tools/pixel-picker |
+| Trình tạo sắc độ Tailwind | Tạo thang màu Tailwind | https://hack.vn/tools/tailwind-shades |
+
+### 🖼️ Ảnh và tài nguyên (Images & Assets)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Atlas ảnh | Tất cả thông tin về một ảnh trên một trang | https://hack.vn/tools/image-atlas |
+| Substrata | Chỉnh sửa, sắp xếp và chú thích ảnh trong trình duyệt | https://hack.vn/editor |
+| Errata | Chỉnh sửa PDF trực tiếp trong trình duyệt | https://hack.vn/errata |
+| Tăng cường tác phẩm | Thêm lớp nhiễu màu vào tác phẩm | https://hack.vn/tools/artwork-enhancer |
+| Xóa nền | Tự động xóa nền khỏi ảnh | https://hack.vn/tools/background-remover |
+| Trình tạo favicon | Tạo favicon từ mọi ảnh | https://hack.vn/tools/favicon-genny |
+| Cắt mép ảnh | Cắt bỏ phần trong suốt thừa của ảnh PNG | https://hack.vn/tools/image-clipper |
+| Nén ảnh | Nén file JPEG, WebP, PNG và AVIF | https://hack.vn/tools/image-compressor |
+| Chuyển đổi ảnh | Chuyển đổi PNG, JPEG, WebP, JXL, GIF, BMP, TIFF, ICO, ICNS kèm đổi kích thước | https://hack.vn/tools/image-converter |
+| Chỉnh ảnh lệch | Thẳng ảnh bằng cách căn các góc | https://hack.vn/tools/image-deskewer |
+| Tạo hiệu ứng dither | Giảm số màu ảnh để tiết kiệm dung lượng | https://hack.vn/tools/image-ditherer |
+| Tạo mặt nạ ảnh | Cắt ảnh theo hình dạng | https://hack.vn/tools/image-masker |
+| Cắt ảnh thành ô | Chia ảnh thành nhiều ô | https://hack.vn/tools/image-splitter |
+| Ghép ảnh | Ghép nhiều ảnh thành một | https://hack.vn/tools/image-stitcher |
+| Chuyển ảnh thành vector | Chuyển ảnh bitmap thành vector SVG | https://hack.vn/tools/image-tracer |
+| Xóa siêu dữ liệu | Xóa siêu dữ liệu EXIF và GPS khỏi ảnh | https://hack.vn/tools/metadata-stripper |
+| Dán ảnh | Dán và tải ảnh từ bộ nhớ tạm | https://hack.vn/tools/paste-image |
+| Trình tạo ảnh giữ chỗ | Tạo ảnh giữ chỗ | https://hack.vn/tools/placeholder-genny |
+| Tối ưu SVG | Tối ưu và nén file SVG | https://hack.vn/tools/svg-optimiser |
+| Mã hóa ảnh Base64 | Chuyển ảnh thành chuỗi Base64 để nhúng CSS/HTML | https://hack.vn/tools/base64-image-encoder |
+
+### 🔊 Âm thanh và Video (Audio & Video)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Atlas âm thanh | Tất cả thông tin về một file âm thanh | https://hack.vn/tools/audio-atlas |
+| Atlas video | Tất cả thông tin về một file video | https://hack.vn/tools/video-atlas |
+| Tách âm thanh | Tách âm thanh từ file video | https://hack.vn/tools/audio-extractor |
+| Chuẩn hóa âm lượng | Chuẩn hóa độ lớn âm thanh | https://hack.vn/tools/audio-normaliser |
+| Cắt âm thanh | Cắt, làm mờ âm thanh và xuất WAV | https://hack.vn/tools/audio-trimmer |
+| Tạo phụ đề tự động | Chuyển âm thanh và video thành phụ đề | https://hack.vn/tools/auto-subtitle |
+| Trích xuất khung hình | Lấy ảnh tĩnh và bảng ảnh từ video | https://hack.vn/tools/frame-extractor |
+| Quay màn hình | Quay màn hình kèm âm thanh tab hoặc micro | https://hack.vn/tools/screen-recorder |
+| Chuyển đổi phụ đề | Chuyển đổi, dịch thời gian và đổi tỷ lệ phụ đề SRT/VTT | https://hack.vn/tools/subtitle-converter |
+| Studio phụ đề | Chèn phụ đề vào video | https://hack.vn/tools/subtitle-studio |
+| Tính toán timecode | Cộng, trừ timecode và hỗ trợ drop-frame | https://hack.vn/tools/timecode-calc |
+| Tắt tiếng video | Xóa âm thanh khỏi video | https://hack.vn/tools/video-muter |
+| Video sang GIF | Chuyển đoạn video thành GIF lặp | https://hack.vn/tools/video-to-gif |
+| Cắt video | Cắt đoạn đầu/cuối của video | https://hack.vn/tools/video-trimmer |
+| Ghi âm | Ghi ghi chú giọng nói trên trình duyệt | https://hack.vn/tools/voice-recorder |
+| Trình tạo dạng sóng | Tạo dạng sóng âm thanh dưới dạng PNG hoặc SVG | https://hack.vn/tools/waveform-genny |
+
+### 📝 Chữ và văn bản (Text & Typography)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Chuyển đổi tài liệu | Chuyển đổi Markdown, HTML, Word, LaTeX, EPUB và nhiều định dạng | https://hack.vn/tools/doc-converter |
+| Trình soạn thảo văn bản | Soạn thảo Markdown không gây phân tâm | https://hack.vn/tools/text-editor |
+| Khám phá file font | Xem thông tin bên trong file font | https://hack.vn/tools/font-explorer |
+| Duyệt ký tự | Duyệt các ký tự Unicode | https://hack.vn/tools/glyph-browser |
+| Văn bản cỡ lớn | Hiển thị văn bản thật lớn | https://hack.vn/tools/large-type |
+| Tính khoảng cách dòng | Tính khoảng cách dòng phù hợp | https://hack.vn/tools/line-height-calc |
+| Kích thước giấy | Tra cứu kích thước các loại giấy | https://hack.vn/tools/paper-sizes |
+| PX sang REM | Chuyển đổi pixel sang đơn vị REM | https://hack.vn/tools/px-to-rem |
+| So sánh văn bản | So sánh hai văn bản và đánh dấu khác biệt | https://hack.vn/tools/text-diff |
+| Máy tính chữ | Chuyển đổi giữa các đơn vị chữ | https://hack.vn/tools/typo-calc |
+| Đếm từ | Đếm từ, ký tự và nhiều thông tin khác | https://hack.vn/tools/word-counter |
+
+### 📄 PDF
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Kiểm tra PDF | Kiểm tra PDF trước khi in | https://hack.vn/tools/pdf-preflight |
+| Sắp xếp PDF | Hợp nhất, tách và sắp xếp trang PDF | https://hack.vn/tools/pdf-organiser |
+| Ảnh sang PDF | Chuyển ảnh thành PDF | https://hack.vn/tools/image-to-pdf |
+| PDF sang ảnh | Chuyển trang PDF thành ảnh | https://hack.vn/tools/pdf-to-images |
+| Xoay và cắt PDF | Xoay hoặc cắt trang và toàn bộ tài liệu | https://hack.vn/tools/pdf-rotate-crop |
+| Đánh số trang PDF | Thêm số trang hoặc tem vào tài liệu | https://hack.vn/tools/pdf-page-numberer |
+| Nén PDF | Giảm dung lượng file PDF | https://hack.vn/tools/pdf-compressor |
+
+### 📚 In ấn và xuất bản (Print & Publishing)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Sắp trang in | Sắp trang PDF cho sách mỏng, stapled và in nhiều trang | https://hack.vn/tools/imposer |
+| Sắp trang Zine | Sắp trang zine một tờ: mini-zine 8 trang và gấp concertina | https://hack.vn/tools/zine-imposer |
+
+### 💻 Công cụ lập trình (Developer Tools)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Trình tạo Cron | Tạo hoặc giải mã biểu thức cron từng trường | https://hack.vn/tools/cron-builder |
+| Tra cứu HTTP | Tìm mã trạng thái HTTP kèm mô tả | https://hack.vn/tools/http-status |
+| Định dạng JSON | Định dạng, nén hoặc xem cấu trúc JSON | https://hack.vn/tools/json-formatter |
+| Giải mã JWT | Giải mã header, payload và claim của JWT | https://hack.vn/tools/jwt-decoder |
+| Trình tạo thẻ meta | Tạo thẻ meta HTML | https://hack.vn/tools/meta-tag-genny |
+| Kiểm tra Regex | Kiểm tra biểu thức chính quy | https://hack.vn/tools/regex-tester |
+| Trình tạo yêu cầu HTTP | Tạo yêu cầu cURL hoặc HTTP | https://hack.vn/tools/request-builder |
+| Tra cứu Tailwind | Tài liệu tra cứu nhanh lớp Tailwind | https://hack.vn/tools/tailwind-cheatsheet |
+| Trình tạo UUID | Tạo hàng loạt UUID v4/v7 và Nano ID | https://hack.vn/tools/uuid-genny |
+
+### 🔧 Công cụ khác (Other Tools)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Trình tạo mã vạch | Tạo Data Matrix, Aztec, PDF417, Code 128, EAN-13 và nhiều loại | https://hack.vn/tools/code-genny |
+| Giải mã mật mã | Giải mã thủ công hoặc tự nhận diện mật mã cổ điển | https://hack.vn/tools/decoder |
+| Trình tạo mật khẩu | Tạo mật khẩu mạnh hoặc cụm từ bí mật | https://hack.vn/tools/password-genny |
+| Trình tạo mã QR | Tạo mã QR tùy chỉnh màu sắc, hình dạng và logo | https://hack.vn/tools/qr-genny |
+| Sổ nháp văn bản | Soạn thảo và xử lý văn bản | https://hack.vn/tools/markdown-writer |
+
+### 🧮 Máy tính (Calculators)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Máy tính đại số | Rút gọn, phân tích, giải và tính đạo hàm | https://hack.vn/tools/algebra-calc |
+| Chuyển đổi cơ số | Chuyển đổi thập phân, hex, nhị phân và bát phân | https://hack.vn/tools/base-converter |
+| Công cụ mã hóa | Mã hóa Base64, URL và tạo mã băm | https://hack.vn/tools/encoder |
+| Máy tính đồ thị | Vẽ và trực quan hàm toán học | https://hack.vn/tools/graph-calc |
+| Máy tính khoa học | Máy tính khoa học đầy đủ kèm lịch sử | https://hack.vn/tools/sci-calc |
+| Máy tính thời gian | Dấu thời gian Unix, phép tính ngày và đổi múi giờ | https://hack.vn/tools/time-calc |
+| Chuyển đổi đơn vị | Chuyển đổi chiều dài, khối lượng, dữ liệu và hơn nữa | https://hack.vn/tools/unit-converter |
+
+### 🧪 Công cụ chuyên sâu (Deep Tools)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Chuyển chữ Shavian | Chuyển văn bản tiếng Anh sang chữ Shavian | https://hack.vn/tools/shavian-transliterator |
+| Mã Morse | Mã hóa, giải mã và phát mã Morse | https://hack.vn/tools/morse-code |
+| Chuyển đổi chữ Braille | Chuyển văn bản thành ô chữ Braille | https://hack.vn/tools/braille-converter |
+| Phiên âm IPA | Phiên âm tiếng Anh sang IPA | https://hack.vn/tools/ipa-transcriber |
+| Bảng phiên âm NATO | Chuyển văn bản sang bảng phiên âm NATO hoặc DIN-5009 | https://hack.vn/tools/nato-phonetic |
+| Bảng công thức | Chuyển công thức nấu ăn thành bảng chi tiết | https://hack.vn/tools/recipe-table |
+
+### 🧪 Thử nghiệm (Experiments)
+| Tên công cụ | Mô tả | URL |
+|-------------|-------|-----|
+| Đơn vị vui | Chuyển đổi giữa chuối, Wales và Warhol | https://hack.vn/tools/stupid-units |
+| Tìm từ vần | Tìm từ tiếng Anh có vần giống nhau | https://hack.vn/tools/rhyme-finder |
+
+---
+
+## Thông tin bổ sung
+
+- **Trang chủ:** https://hack.vn/
+- **Chính sách bảo mật:** https://hack.vn/privacy
+- **Substrata (Trình chỉnh sửa ảnh):** https://hack.vn/editor
+- **Errata (Trình chỉnh sửa PDF):** https://hack.vn/errata
+- **Quy trình (Workflows):** https://hack.vn/workflows
+- **Sitemap:** https://hack.vn/sitemap.xml
+
+Tất cả công cụ đều:
+- ✅ Miễn phí hoàn toàn
+- ✅ Không cần đăng nhập
+- ✅ Xử lý 100% trên trình duyệt (client-side)
+- ✅ Không tải tệp lên máy chủ
+- ✅ Bảo mật tuyệt đối

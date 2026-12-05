@@ -65,7 +65,7 @@ class CanonJumpHeading extends Component {
     });
   };
   static {
-    setComponentTemplate(precompileTemplate("<h3 class=\"canon-heading canon-jump-heading\" data-canon-jump-title={{@text}} data-canon-jump-detail={{@detail}} ...attributes>\n\t<button type=\"button\" class=\"canon-jump-heading-button\" aria-haspopup=\"dialog\" aria-expanded={{if this.sections \"true\" \"false\"}} {{press}} {{on \"click\" this.show}}>{{@text}}<span class=\"canon-jump-heading-chevron\" aria-hidden=\"true\">\u203A</span></button>\n</h3>\n{{#if this.sections}}\n\t<CanonJumpGrid @open={{true}} @sections={{this.sections}} @current={{this.current}} @onPick={{this.pick}} @onClose={{this.closed}} />\n{{/if}}", {
+    setComponentTemplate(precompileTemplate("<h2 class=\"canon-heading canon-jump-heading\" data-canon-jump-title={{@text}} data-canon-jump-detail={{@detail}} ...attributes>\n\t<button type=\"button\" class=\"canon-jump-heading-button\" aria-haspopup=\"dialog\" aria-expanded={{if this.sections \"true\" \"false\"}} {{press}} {{on \"click\" this.show}}>{{@text}}<span class=\"canon-jump-heading-chevron\" aria-hidden=\"true\">\u203A</span></button>\n</h2>\n{{#if this.sections}}\n\t<CanonJumpGrid @open={{true}} @sections={{this.sections}} @current={{this.current}} @onPick={{this.pick}} @onClose={{this.closed}} />\n{{/if}}", {
       strictMode: true,
       scope: () => ({
         press,

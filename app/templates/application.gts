@@ -53,7 +53,7 @@ const PAGES: Record<string, { title: string; icon: string; description?: string 
 	},
 };
 
-const ORIGIN = 'https://hack.vn';
+const ORIGIN = 'https://hack.vn/';
 
 export default class ApplicationTemplate extends Component {
 	@service declare router: RouterService;
@@ -151,10 +151,10 @@ export default class ApplicationTemplate extends Component {
 			const url = route === 'index' ? '/' : `/${route}`;
 			if (route === 'index') {
 				return {
-					title: 'HACK.vn — Bộ 80+ công cụ trực tuyến miễn phí trên trình duyệt',
+					title: 'HACK.vn — 80+ công cụ trực tuyến miễn phí trên trình duyệt',
 					description: page.description ?? 'Hơn 80 công cụ xử lý ảnh, video, PDF, âm thanh và lập trình miễn phí, bảo mật 100% không tải tệp lên máy chủ.',
-					canonical: `${ORIGIN}${url}`,
-					ogImage: `${ORIGIN}${url}/og.png`,
+					canonical: ORIGIN,
+					ogImage: `${ORIGIN}og.png`,
 				};
 			}
 			return {
@@ -167,7 +167,7 @@ export default class ApplicationTemplate extends Component {
 		
 		// Default fallback
 		return {
-			title: 'HACK.vn — Bộ 80+ công cụ trực tuyến miễn phí trên trình duyệt',
+			title: 'HACK.vn — 80+ công cụ trực tuyến miễn phí trên trình duyệt',
 			description: 'Hơn 80 công cụ xử lý ảnh, video, PDF, âm thanh và lập trình miễn phí, bảo mật 100% không tải tệp lên máy chủ.',
 			canonical: 'https://hack.vn/',
 			ogImage: 'https://hack.vn/og.png',
@@ -270,5 +270,6 @@ export default class ApplicationTemplate extends Component {
 		<MagazineOverlay />
 	</template>
 }
+
 
 

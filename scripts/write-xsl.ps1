@@ -90,7 +90,7 @@ $content = @'
                 </table>
             </div>
             <div class="xml-notice"><strong>🤖 Dành cho máy tìm kiếm:</strong> Tệp này là <code>sitemap.xml</code> chuẩn XML để Google Bot và các công cụ tìm kiếm khác thu thập dữ liệu. Giao diện này chỉ hiển thị cho người dùng tham khảo thông qua XSL Stylesheet.</div>
-            <footer class="footer"><p>© <xsl:value-of select="substring-before(sitemap:urlset/sitemap:url[1]/sitemap:lastmod, '-')"/> HACK.vn — Bộ 80+ công cụ trực tuyến miễn phí trên trình duyệt</p><p><a href="https://hack.vn/" target="_blank" rel="noopener">Truy cập HACK.vn</a></p></footer>
+            <footer class="footer"><p>© <xsl:value-of select="substring-before(sitemap:urlset/sitemap:url[1]/sitemap:lastmod, '-')"/> HACK.vn — 80+ công cụ trực tuyến miễn phí trên trình duyệt</p><p><a href="https://hack.vn/" target="_blank" rel="noopener">Truy cập HACK.vn</a></p></footer>
         </div>
     </body>
     </html>

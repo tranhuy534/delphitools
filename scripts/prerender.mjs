@@ -87,11 +87,11 @@ async function boot(url, evaluate) {
 const routes = [
 	{
 		url: '/',
-		title: 'HACK.vn — Bộ 80+ công cụ trực tuyến miễn phí trên trình duyệt',
+		title: 'HACK.vn — 80+ công cụ trực tuyến miễn phí trên trình duyệt',
 		description:
 			'Hơn 80 công cụ xử lý ảnh, video, PDF, âm thanh và lập trình miễn phí, bảo mật 100% không tải tệp lên máy chủ.',
 		image: '/og.png',
-		imageAlt: 'HACK.vn — Bộ 80+ công cụ trực tuyến miễn phí trên trình duyệt',
+		imageAlt: 'HACK.vn — 80+ công cụ trực tuyến miễn phí trên trình duyệt',
 		card: siteCard(),
 	},
 	...toolRoutes.map((t) => ({

@@ -6,7 +6,7 @@ import templateOnly from '@ember/component/template-only';
 
 ;
 
-const CanonHeading = setComponentTemplate(precompileTemplate("<h3 class=\"canon-heading\" ...attributes>{{@text}}</h3>", {
+const CanonHeading = setComponentTemplate(precompileTemplate("<h2 class=\"canon-heading\" ...attributes>{{@text}}</h2>", {
   strictMode: true
 }), templateOnly());
 

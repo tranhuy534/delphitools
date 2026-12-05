@@ -72,6 +72,18 @@ export default class Omnibox extends Component<OmniboxSignature> {
 	@tracked reading: OmniReading | null = null;
 	@tracked file: File | null = null;
 	@tracked fileTools: Tool[] = [];
+
+	constructor(owner: unknown, args: {}) {
+		super(owner, args);
+		// Initialize search from ?q= URL parameter
+		if (typeof window !== 'undefined') {
+			const params = new URLSearchParams(window.location.search);
+			const q = params.get('q');
+			if (q) {
+				this.raw = q;
+			}
+		}
+	}
 	heroPattern = isHalloween()
 		? undefined
 		: heroPatternStyle(allTools.map((tool) => tool.icon));

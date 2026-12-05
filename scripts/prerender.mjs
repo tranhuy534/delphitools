@@ -91,7 +91,7 @@ const routes = [
 		description:
 			'Hơn 80 công cụ xử lý ảnh, video, PDF, âm thanh và lập trình miễn phí, bảo mật 100% không tải tệp lên máy chủ.',
 		image: '/og.png',
-		imageAlt: 'HACK.vn hero image',
+		imageAlt: 'HACK.vn — Bộ 80+ công cụ trực tuyến miễn phí trên trình duyệt',
 		card: siteCard(),
 	},
 	...toolRoutes.map((t) => ({

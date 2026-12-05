@@ -8,7 +8,7 @@ export interface CanonHeadingSignature {
 }
 
 const CanonHeading: TOC<CanonHeadingSignature> = <template>
-	<h3 class="canon-heading" ...attributes>{{@text}}</h3>
+	<h2 class="canon-heading" ...attributes>{{@text}}</h2>
 </template>;
 
 export default CanonHeading;

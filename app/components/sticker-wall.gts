@@ -140,7 +140,7 @@ class StickerButton extends Component<StickerButtonSignature> {
 				>
 					<img
 						src={{this.src}}
-						alt=""
+						alt={{@sticker.label}}
 						class="dt-sticker-img"
 						draggable={{false}}
 						loading="lazy"

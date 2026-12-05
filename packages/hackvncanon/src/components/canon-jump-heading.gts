@@ -80,7 +80,7 @@ export default class CanonJumpHeading extends Component<CanonJumpHeadingSignatur
 	};
 
 	<template>
-		<h3
+		<h2
 			class="canon-heading canon-jump-heading"
 			data-canon-jump-title={{@text}}
 			data-canon-jump-detail={{@detail}}
@@ -101,7 +101,7 @@ export default class CanonJumpHeading extends Component<CanonJumpHeadingSignatur
 					class="canon-jump-heading-chevron"
 					aria-hidden="true"
 				>›</span></button>
-		</h3>
+		</h2>
 		{{#if this.sections}}
 			<CanonJumpGrid
 				@open={{true}}

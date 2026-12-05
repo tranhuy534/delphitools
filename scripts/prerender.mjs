@@ -125,7 +125,7 @@ const routes = [
 				'@type': 'SearchAction',
 				'target': {
 					'@type': 'EntryPoint',
-					'urlTemplate': 'https://hack.vn/tools/{search_term_string}'
+					'urlTemplate': 'https://hack.vn{search_term_string}'
 				},
 				'query-input': 'required name=search_term_string'
 			}
